@@ -12,7 +12,6 @@
     rel="stylesheet"
   />
   <style>
-    /* 전통 일본 인쇄물 미감: 둥근 모서리, 현대적 UI, 이모지, 화려한 그라데이션 배제 */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -60,7 +59,6 @@
       align-items: center;
     }
 
-    /* 공통 화면 전환 */
     .screen {
       width: 100%;
       display: none;
@@ -193,8 +191,8 @@
       color: var(--ink);
       font-size: 13px;
       font-weight: 600;
-      padding: 9px 18px;
-      min-width: 120px;
+      padding: 9px 16px;
+      min-width: 108px;
       letter-spacing: 0.1em;
     }
 
@@ -203,7 +201,7 @@
       color: var(--washi);
     }
 
-    /* 최근 묶인 오미쿠지 목록 */
+    /* 봉납 현황 (개수만 표시) */
     .recent-tied-box {
       width: 100%;
       border-top: 0.85px solid var(--border-soft);
@@ -222,35 +220,9 @@
     }
 
     .recent-tied-count {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--ink);
-      margin-bottom: 12px;
-      letter-spacing: 0.04em;
-    }
-
-    .recent-tied-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 110px;
-      overflow-y: auto;
-      padding: 0 8px;
-    }
-
-    .recent-tied-item {
-      font-size: 12px;
-      color: var(--ink-soft);
-      letter-spacing: 0.04em;
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .recent-tied-item .grade-tag {
-      color: var(--vermilion);
-      font-family: "Noto Serif JP", serif;
-      font-weight: 700;
+      letter-spacing: 0.05em;
     }
 
     /* ==================== 2. 오미쿠지 결과 / 묶음 줄 무대 ==================== */
@@ -300,7 +272,6 @@
       transform: translateY(0);
     }
 
-    /* 오미쿠지 묶어두기 안내 영역 */
     .tie-controls {
       margin-top: 22px;
       text-align: center;
@@ -324,7 +295,6 @@
       font-weight: 600;
     }
 
-    /* 묶어두기 완료 하단 캡션 */
     .tied-caption {
       margin-top: 22px;
       text-align: center;
@@ -354,18 +324,16 @@
       letter-spacing: 0.03em;
     }
 
-    /* 하단 공유/다시 뽑기 버튼 행 */
     .utility-bar {
       margin-top: 20px;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       width: 100%;
     }
 
-    /* 토스트 메시지 (alert 대체) */
     .toast {
       position: fixed;
       bottom: 28px;
@@ -381,6 +349,7 @@
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
       z-index: 999;
+      white-space: nowrap;
     }
 
     .toast.is-visible {
@@ -470,10 +439,10 @@
             <button type="submit" class="traditional-btn">오미쿠지 뽑기</button>
           </form>
 
+          <!-- 이름·결과 없이 총 장수만 표시 -->
           <div class="recent-tied-box">
             <p class="recent-tied-title">結び所 · 봉납 현황</p>
             <p id="recent-tied-count" class="recent-tied-count">이곳에 묶인 오미쿠지: 0장</p>
-            <ul id="recent-tied-list" class="recent-tied-list"></ul>
           </div>
 
           <svg class="ume-row" viewBox="0 0 380 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -497,7 +466,6 @@
     <!-- ==================== 화면 2: 결과 및 묶음 줄 화면 ==================== -->
     <section id="result-screen" class="screen" aria-label="오미쿠지 결과 화면">
       <div class="paper-stage">
-        <!-- 펼쳐진 오미쿠지 SVG (JS로 내용 주입) -->
         <svg
           id="omikuji-card"
           class="omikuji-svg"
@@ -522,67 +490,55 @@
             <use href="#ume-motif" x="404" y="42" />
           </g>
 
-          <!-- 1. 상단 문구 -->
           <text id="svg-top-meta" x="230" y="80" text-anchor="middle" class="jp-serif" font-size="14.5" letter-spacing="2.4" fill="#a62b22" font-weight="600">
             令和九年 · 新春 · 第1番
           </text>
           <line x1="62" y1="96" x2="398" y2="96" stroke="#a62b22" stroke-width="0.7" opacity="0.58" />
 
-          <!-- 2. 메인 제목 -->
           <text x="230" y="156" text-anchor="middle" class="jp-serif" font-size="48" letter-spacing="12" fill="#2b2623" font-weight="900">
             御神籤
           </text>
 
-          <!-- 3. 운세 등급 이중 사각 테두리 -->
           <rect x="132" y="182" width="196" height="92" fill="none" stroke="#a62b22" stroke-width="2" />
           <rect x="139" y="189" width="182" height="78" fill="none" stroke="#a62b22" stroke-width="0.9" />
           <text id="svg-grade-kanji" x="230" y="249" text-anchor="middle" class="jp-serif" font-size="58" letter-spacing="14" fill="#a62b22" font-weight="900">
             大吉
           </text>
 
-          <!-- 4. 부제 -->
           <text id="svg-subtitle" x="230" y="306" text-anchor="middle" class="kr-serif" font-size="15" letter-spacing="1.4" fill="#2b2623" font-weight="600">
             2027년 새해 운세 · 대길 (이름)
           </text>
           <line x1="184" y1="326" x2="276" y2="326" stroke="#a62b22" stroke-width="0.9" />
 
-          <!-- 5. 총운 (중앙 정렬 3~4줄) -->
           <text id="svg-general" x="230" y="364" text-anchor="middle" class="kr-serif" font-size="15" fill="#2b2623" letter-spacing="0.3"></text>
 
-          <!-- 6. 세부 운세 -->
           <line x1="44" y1="478" x2="416" y2="478" stroke="#a62b22" stroke-width="1.2" />
 
-          <!-- 願望 소원운 -->
           <text x="52" y="514" class="jp-serif" font-size="19" font-weight="700" fill="#a62b22" letter-spacing="2">願望</text>
           <text x="52" y="534" class="kr-serif" font-size="11.5" fill="#a62b22" letter-spacing="0.8">소원운</text>
           <text id="svg-wish" x="124" y="510" class="kr-serif" font-size="13.2" fill="#2b2623"></text>
           <line x1="44" y1="550" x2="416" y2="550" stroke="#a62b22" stroke-width="0.65" opacity="0.55" />
 
-          <!-- 金運 재물운 -->
           <text x="52" y="586" class="jp-serif" font-size="19" font-weight="700" fill="#a62b22" letter-spacing="2">金運</text>
           <text x="52" y="606" class="kr-serif" font-size="11.5" fill="#a62b22" letter-spacing="0.8">재물운</text>
           <text id="svg-money" x="124" y="582" class="kr-serif" font-size="13.2" fill="#2b2623"></text>
           <line x1="44" y1="622" x2="416" y2="622" stroke="#a62b22" stroke-width="0.65" opacity="0.55" />
 
-          <!-- 仕事 직업운 -->
           <text x="52" y="658" class="jp-serif" font-size="19" font-weight="700" fill="#a62b22" letter-spacing="2">仕事</text>
           <text x="52" y="678" class="kr-serif" font-size="11.5" fill="#a62b22" letter-spacing="0.8">직업운</text>
           <text id="svg-work" x="124" y="654" class="kr-serif" font-size="13.2" fill="#2b2623"></text>
           <line x1="44" y1="694" x2="416" y2="694" stroke="#a62b22" stroke-width="0.65" opacity="0.55" />
 
-          <!-- 戀愛 연애운 -->
           <text x="52" y="730" class="jp-serif" font-size="19" font-weight="700" fill="#a62b22" letter-spacing="2">戀愛</text>
           <text x="52" y="750" class="kr-serif" font-size="11.5" fill="#a62b22" letter-spacing="0.8">연애운</text>
           <text id="svg-love" x="124" y="726" class="kr-serif" font-size="13.2" fill="#2b2623"></text>
           <line x1="44" y1="766" x2="416" y2="766" stroke="#a62b22" stroke-width="0.65" opacity="0.55" />
 
-          <!-- 健康 건강운 -->
           <text x="52" y="802" class="jp-serif" font-size="19" font-weight="700" fill="#a62b22" letter-spacing="2">健康</text>
           <text x="52" y="822" class="kr-serif" font-size="11.5" fill="#a62b22" letter-spacing="0.8">건강운</text>
           <text id="svg-health" x="124" y="798" class="kr-serif" font-size="13.2" fill="#2b2623"></text>
           <line x1="44" y1="838" x2="416" y2="838" stroke="#a62b22" stroke-width="1.2" />
 
-          <!-- 7. 행운의 요소 (2x2 대칭 격자) -->
           <rect x="44" y="856" width="372" height="78" fill="none" stroke="#a62b22" stroke-width="0.95" />
           <line x1="230" y1="856" x2="230" y2="934" stroke="#a62b22" stroke-width="0.65" opacity="0.7" />
           <line x1="44" y1="895" x2="416" y2="895" stroke="#a62b22" stroke-width="0.65" opacity="0.7" />
@@ -599,10 +555,8 @@
           <text x="244" y="920" class="kr-serif" font-size="12" fill="#a62b22" font-weight="600">행운의 방향</text>
           <text id="svg-lucky-dir" x="402" y="920" text-anchor="end" class="kr-serif" font-size="13" fill="#2b2623" font-weight="600"></text>
 
-          <!-- 8. 하단 축복 문장 -->
           <text id="svg-blessing" x="48" y="970" class="kr-serif" font-size="12.6" fill="#2b2623" letter-spacing="0.15"></text>
 
-          <!-- 9. 붉은색 開運招福 사각 낙관 -->
           <g transform="translate(378, 974) rotate(-5)" filter="url(#seal-wear)">
             <rect x="-26" y="-26" width="52" height="52" fill="none" stroke="#a62b22" stroke-width="2.1" />
             <rect x="-21.5" y="-21.5" width="43" height="43" fill="none" stroke="#a62b22" stroke-width="0.75" />
@@ -612,7 +566,6 @@
             <text x="-10.5" y="16" text-anchor="middle" class="jp-serif" font-size="15.5" font-weight="900" fill="#a62b22">福</text>
           </g>
 
-          <!-- 하단 매화 문양 -->
           <g aria-hidden="true">
             <use href="#ume-motif" x="56" y="1020" />
             <use href="#ume-motif" x="108" y="1020" />
@@ -625,7 +578,6 @@
           </g>
         </svg>
 
-        <!-- 묶어두기 완료 후 전환되는 전통 신사 묶음 줄(結び所) SVG -->
         <div id="tied-stage" class="tied-stage" aria-live="polite">
           <svg
             class="omikuji-svg"
@@ -638,7 +590,6 @@
             <rect x="15" y="15" width="430" height="1028" fill="none" stroke="#a62b22" stroke-width="2" />
             <rect x="22" y="22" width="416" height="1014" fill="none" stroke="#a62b22" stroke-width="0.85" />
 
-            <!-- 상단 매화 -->
             <g aria-hidden="true">
               <use href="#ume-motif" x="56" y="42" />
               <use href="#ume-motif" x="108" y="42" />
@@ -658,22 +609,18 @@
             </text>
             <line x1="130" y1="164" x2="330" y2="164" stroke="#a62b22" stroke-width="0.85" opacity="0.65" />
 
-            <!-- 목재 기둥 -->
             <rect x="38" y="255" width="18" height="470" fill="#5e4b3c" stroke="#2b2623" stroke-width="1" />
             <rect x="404" y="255" width="18" height="470" fill="#5e4b3c" stroke="#2b2623" stroke-width="1" />
             <rect x="32" y="248" width="30" height="11" fill="#47382c" stroke="#2b2623" stroke-width="1" />
             <rect x="398" y="248" width="30" height="11" fill="#47382c" stroke="#2b2623" stroke-width="1" />
 
-            <!-- 삼줄 2줄 -->
             <path d="M 56 370 Q 230 388 404 370" fill="none" stroke="#8a7254" stroke-width="7.5" />
             <path d="M 56 370 Q 230 388 404 370" fill="none" stroke="#2b2623" stroke-width="0.85" opacity="0.45" />
             <path d="M 56 560 Q 230 578 404 560" fill="none" stroke="#8a7254" stroke-width="6.5" />
             <path d="M 56 560 Q 230 578 404 560" fill="none" stroke="#2b2623" stroke-width="0.85" opacity="0.45" />
 
-            <!-- 배경 묶인 오미쿠지 (JS로 localStorage 기록 반영) -->
             <g id="rope-other-slips"></g>
 
-            <!-- 중앙: 현재 사용자의 묶인 오미쿠지 -->
             <g transform="translate(230, 380)">
               <polygon points="-15,5 -2,5 -10,196 -30,184" fill="#fcfaf2" stroke="#a62b22" stroke-width="1.5" />
               <polygon points="2,5 15,5 32,186 10,198" fill="#f8f3e6" stroke="#a62b22" stroke-width="1.5" />
@@ -686,7 +633,6 @@
               <circle cx="0" cy="2" r="3.2" fill="#a62b22" />
             </g>
 
-            <!-- 하단 문구 -->
             <line x1="90" y1="785" x2="370" y2="785" stroke="#a62b22" stroke-width="1" />
             <text x="230" y="842" text-anchor="middle" class="jp-serif" font-size="22" letter-spacing="4" fill="#a62b22" font-weight="700">
               厄除け · 開運招福
@@ -696,7 +642,6 @@
               <tspan x="230" dy="28">좋은 일만 가득한 새해를 맞이하세요.”</tspan>
             </text>
 
-            <!-- 하단 매화 -->
             <g aria-hidden="true">
               <use href="#ume-motif" x="56" y="1020" />
               <use href="#ume-motif" x="108" y="1020" />
@@ -711,13 +656,11 @@
         </div>
       </div>
 
-      <!-- 오미쿠지 묶어두기 컨트롤 -->
       <section id="tie-controls" class="tie-controls">
         <p id="tie-prompt" class="tie-prompt">이 오미쿠지를 신사의 줄에 묶어둘 수 있습니다.</p>
         <button id="tie-btn" type="button" class="traditional-btn">오미쿠지 묶어두기</button>
       </section>
 
-      <!-- 묶어두기 완료 하단 캡션 -->
       <section id="tied-caption" class="tied-caption" aria-live="polite">
         <p class="heading">厄除け · 開運招福</p>
         <p class="message">
@@ -726,8 +669,9 @@
         </p>
       </section>
 
-      <!-- 공유 및 다시 뽑기 -->
+      <!-- 이미지 저장 / 다시 뽑기 / 링크 복사 -->
       <div class="utility-bar">
+        <button id="save-img-btn" type="button" class="traditional-btn secondary">이미지 저장</button>
         <button id="redraw-btn" type="button" class="traditional-btn secondary">다시 뽑기</button>
         <button id="copy-link-btn" type="button" class="traditional-btn secondary">링크 복사</button>
       </div>
@@ -738,9 +682,8 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "omikuji_2027_tied_records_v1";
+      const STORAGE_KEY_COUNT = "omikuji_2027_tied_count_v1";
 
-      // 운세 등급 목록
       const GRADES = [
         { kanji: "大吉", ko: "대길", isCaution: false },
         { kanji: "中吉", ko: "중길", isCaution: false },
@@ -750,7 +693,6 @@
         { kanji: "凶",   ko: "흉",   isCaution: true }
       ];
 
-      // 총운 풀 (3~4줄 배열)
       const GENERAL_FORTUNES = [
         [
           "겨울 안개 서서히 걷히고",
@@ -847,7 +789,6 @@
         ["작은 기다림이 더 큰 기쁨으로 피어나는", "다정한 새해가 되기를 기원합니다."]
       ];
 
-      // 배경 오미쿠지 슬롯 좌표 (중앙 230,380은 현재 사용자용)
       const ROPE_SLOTS = [
         { x: 96,  y: 374, rot: -8, h: 102 },
         { x: 138, y: 378, rot: 5,  h: 94  },
@@ -866,7 +807,6 @@
       const drawForm = document.getElementById("draw-form");
       const nameInput = document.getElementById("user-name-input");
       const recentCountEl = document.getElementById("recent-tied-count");
-      const recentListEl = document.getElementById("recent-tied-list");
 
       const cardSvg = document.getElementById("omikuji-card");
       const tiedStage = document.getElementById("tied-stage");
@@ -876,6 +816,7 @@
       const tiedCaption = document.getElementById("tied-caption");
       const ropeOtherSlips = document.getElementById("rope-other-slips");
 
+      const saveImgBtn = document.getElementById("save-img-btn");
       const redrawBtn = document.getElementById("redraw-btn");
       const copyLinkBtn = document.getElementById("copy-link-btn");
       const entryCopyBtn = document.getElementById("entry-copy-btn");
@@ -889,63 +830,33 @@
         return arr[Math.floor(Math.random() * arr.length)];
       }
 
-      function loadRecords() {
+      // 총 묶인 장수만 읽기/저장 (이름·운세 결과 저장 안 함)
+      function loadCount() {
         try {
-          const raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) return [];
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : [];
+          const val = parseInt(window.localStorage.getItem(STORAGE_KEY_COUNT) || "0", 10);
+          return Number.isNaN(val) ? 0 : val;
         } catch (e) {
-          return [];
+          return 0;
         }
       }
 
-      function saveRecord(record) {
+      function incrementCount() {
+        const next = loadCount() + 1;
         try {
-          const records = loadRecords();
-          records.unshift(record);
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records.slice(0, 30)));
-        } catch (e) {
-          // localStorage 비활성화 환경 무시
-        }
+          window.localStorage.setItem(STORAGE_KEY_COUNT, String(next));
+        } catch (e) {}
+        return next;
       }
 
-      function renderRecentList() {
-        const records = loadRecords();
-        recentCountEl.textContent = "이곳에 묶인 오미쿠지: " + records.length + "장";
-        recentListEl.innerHTML = "";
-
-        if (records.length === 0) {
-          const emptyLi = document.createElement("li");
-          emptyLi.className = "recent-tied-item";
-          emptyLi.textContent = "첫 번째 오미쿠지를 묶어보세요.";
-          recentListEl.appendChild(emptyLi);
-          return;
-        }
-
-        records.slice(0, 5).forEach(function (rec) {
-          const li = document.createElement("li");
-          li.className = "recent-tied-item";
-          const nameSpan = document.createElement("span");
-          nameSpan.textContent = rec.name;
-          const gradeSpan = document.createElement("span");
-          gradeSpan.className = "grade-tag";
-          gradeSpan.textContent = rec.kanji;
-          const numSpan = document.createElement("span");
-          numSpan.textContent = "第" + rec.num + "番";
-          li.appendChild(nameSpan);
-          li.appendChild(gradeSpan);
-          li.appendChild(numSpan);
-          recentListEl.appendChild(li);
-        });
+      function renderCount() {
+        recentCountEl.textContent = "이곳에 묶인 오미쿠지: " + loadCount() + "장";
       }
 
       function renderRopeBackground() {
         const svgNS = "http://www.w3.org/2000/svg";
         ropeOtherSlips.innerHTML = "";
-        const records = loadRecords();
-        // 최소 6개 이상의 기본 흰색 오미쿠지를 표시해 신사의 분위기를 살림
-        const count = Math.min(ROPE_SLOTS.length, Math.max(6, records.length));
+        const total = loadCount();
+        const count = Math.min(ROPE_SLOTS.length, Math.max(6, total));
 
         for (let i = 0; i < count; i++) {
           const slot = ROPE_SLOTS[i];
@@ -1025,7 +936,6 @@
 
         fillMultilineText(document.getElementById("svg-blessing"), f.blessing, 48, 21);
 
-        // 중앙 묶인 종이에 표시될 한자 (1글자면 중앙만)
         const k1 = document.getElementById("tied-kanji-1");
         const k2 = document.getElementById("tied-kanji-2");
         if (f.kanji.length >= 2) {
@@ -1036,7 +946,6 @@
           k2.textContent = "";
         }
 
-        // 묶어두기 안내 문구 (흉/말길 강조, 나머지 등급도 선택적 참여 가능)
         if (f.isCaution) {
           tiePrompt.textContent = "좋지 않은 운세는 이곳에 묶어두고 가세요.";
           tiePrompt.classList.add("is-caution");
@@ -1045,13 +954,13 @@
           tiePrompt.classList.remove("is-caution");
         }
 
-        // 상태 초기화
         isTied = false;
         cardSvg.classList.remove("folding", "is-hidden");
         tiedStage.classList.remove("is-active");
         tieControls.classList.remove("is-hidden");
         tieBtn.disabled = false;
         tiedCaption.classList.remove("is-visible");
+        saveImgBtn.style.display = "inline-block";
         renderRopeBackground();
       }
 
@@ -1061,7 +970,75 @@
         window.clearTimeout(toastTimer);
         toastTimer = window.setTimeout(function () {
           toastEl.classList.remove("is-visible");
-        }, 2200);
+        }, 2400);
+      }
+
+      // SVG를 고화질 PNG 이미지로 변환하여 휴대폰/PC에 저장
+      function saveOmikujiImage() {
+        if (!currentFortune) return;
+        const originalText = saveImgBtn.textContent;
+        saveImgBtn.textContent = "저장 중...";
+        saveImgBtn.disabled = true;
+
+        try {
+          const clone = cardSvg.cloneNode(true);
+          clone.setAttribute("width", "460");
+          clone.setAttribute("height", "1058");
+
+          // 공통 심볼(defs)을 복제된 SVG 내부에 포함시켜 독립 렌더링 보장
+          const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+          const sharedDefs = document.querySelector("svg > defs");
+          if (sharedDefs) {
+            defs.innerHTML = sharedDefs.innerHTML;
+          }
+          const styleEl = document.createElementNS("http://www.w3.org/2000/svg", "style");
+          styleEl.textContent =
+            '.jp-serif { font-family: "Noto Serif JP", "Noto Serif KR", serif; }' +
+            '.kr-serif { font-family: "Noto Serif KR", "Noto Serif JP", serif; }';
+          defs.appendChild(styleEl);
+          clone.insertBefore(defs, clone.firstChild);
+
+          const serializer = new XMLSerializer();
+          const svgString = serializer.serializeToString(clone);
+          const svgBlob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
+          const url = URL.createObjectURL(svgBlob);
+
+          const img = new Image();
+          img.onload = function () {
+            const scale = 2; // 선명한 고화질 저장 (920x2116)
+            const canvas = document.createElement("canvas");
+            canvas.width = 460 * scale;
+            canvas.height = 1058 * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#f7f2e7";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(url);
+
+            const pngUrl = canvas.toDataURL("image/png");
+            const link = document.createElement("a");
+            link.download = "2027_오미쿠지_" + currentFortune.ko + ".png";
+            link.href = pngUrl;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            saveImgBtn.textContent = originalText;
+            saveImgBtn.disabled = false;
+            showToast("이미지가 저장되었습니다.");
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            saveImgBtn.textContent = originalText;
+            saveImgBtn.disabled = false;
+            showToast("저장에 실패했습니다. 화면을 캡처해 주세요.");
+          };
+          img.src = url;
+        } catch (err) {
+          saveImgBtn.textContent = originalText;
+          saveImgBtn.disabled = false;
+          showToast("저장에 실패했습니다. 화면을 캡처해 주세요.");
+        }
       }
 
       function copyCurrentLink() {
@@ -1079,7 +1056,6 @@
         }
       }
 
-      // 이벤트 연결
       drawForm.addEventListener("submit", function (e) {
         e.preventDefault();
         const rawName = (nameInput.value || "").trim();
@@ -1096,15 +1072,11 @@
         isTied = true;
         tieBtn.disabled = true;
         tieControls.classList.add("is-hidden");
+        saveImgBtn.style.display = "none";
         cardSvg.classList.add("folding");
 
-        saveRecord({
-          name: currentFortune.name,
-          kanji: currentFortune.kanji,
-          num: currentFortune.num,
-          ts: Date.now()
-        });
-        renderRecentList();
+        incrementCount();
+        renderCount();
         renderRopeBackground();
 
         window.setTimeout(function () {
@@ -1113,6 +1085,8 @@
           tiedCaption.classList.add("is-visible");
         }, 560);
       });
+
+      saveImgBtn.addEventListener("click", saveOmikujiImage);
 
       redrawBtn.addEventListener("click", function () {
         resultScreen.classList.remove("is-active");
@@ -1125,8 +1099,7 @@
       copyLinkBtn.addEventListener("click", copyCurrentLink);
       entryCopyBtn.addEventListener("click", copyCurrentLink);
 
-      // 초기 렌더
-      renderRecentList();
+      renderCount();
     })();
   </script>
 </body>
